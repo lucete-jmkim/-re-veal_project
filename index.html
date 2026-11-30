@@ -197,7 +197,7 @@ function dateText(){return S.payday?['9월 25일 목요일','18:20']:S.clinic?['
 function bar(title){return `<div class="bar"><button class="back" data-go="home" aria-label="홈으로">‹</button><h2>${title}</h2></div>`;}
 
 const screens={
- lock(){const [d,t]=dateText();return `<div class="wall"></div><div class="lock"><div class="date">${d}</div><div class="clock">${t}</div>
+ lock(){const [d,t]=dateText();return `<div class="wall"></div><div class="lock" data-go="home" style="cursor:pointer"><div class="date">${d}</div><div class="clock">${t}</div>
   <button class="notif" data-go="home"><span class="ic" style="background:#e5484d">${IC.cal.replace('#e5484d','#fff')}</span><span><b>캘린더 <small>오늘</small></b><p>오후 2:30 · 바른정형외과의원 (손목 통증)</p></span></button>
   <div class="hint">화면을 눌러 휴대폰 열기</div></div>`},
  home(){const n=S.badgeMsg;return `<div class="wall"></div>
@@ -288,10 +288,10 @@ document.addEventListener('click',e=>{
  const g=b.dataset.go;if(g=='none'){toast('이 앱은 체험 범위 밖이에요.');return;}
  S.banner=null;S.screen=g;render();
 });
-screens.lockpay=()=>`<div class="wall"></div><div class="lock"><div class="date">${dateText()[0]}</div><div class="clock">${dateText()[1]}</div>
+screens.lockpay=()=>`<div class="wall"></div><div class="lock" data-go="home" style="cursor:pointer"><div class="date">${dateText()[0]}</div><div class="clock">${dateText()[1]}</div>
  <button class="notif" data-go="payslip"><span class="ic" style="background:#16a34a">${IC.pay}</span><span><b>급여명세서 <small>18:00</small></b><p>9월 급여명세서가 도착했어요.</p></span></button>
  <button class="notif" data-go="chat"><span class="ic" style="background:#2a5bd7">건</span><span><b>국민건강보험공단 <small>18:20</small></b><p><span class="re">Re:</span>9월 건강보험료 · 보내주신 보험료에 답장드려요.</p></span></button>
- <div class="hint">알림을 눌러 보세요</div></div>`;
+ <div class="hint">알림을 누르거나 화면을 눌러 열기</div></div>`;
 document.getElementById('restart').onclick=reset;
 reset();
 }
