@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Re: 건강보험 체험</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;800&family=Gowun+Batang:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/*
+VOICE: 다른 사람의 휴대폰을 몰래 열어보는 듯한 호기심, 말투는 차분하고 친근하게
+IDEA: 가상 인물 한도윤의 실제 스마트폰. 알림, 메신저, 급여명세서, 캘린더를 오가며 A안을 겪는다
+PICTURE: 화면 가운데 커다란 휴대폰 한 대가 곧 그림이자 도구
+COLOUR and TYPE: 바깥은 깊은 밤색 책상(#1c1a17), 폰 안은 실제 앱처럼 흰 바탕과 공단 파랑, 답장 표시만 우표 빨강. 본문 Noto Sans KR, 편지 글만 Gowun Batang
+LAYOUT: 넓은 화면은 왼쪽 미션 노트 + 오른쪽 휴대폰, 600px 아래는 휴대폰이 화면 전체
+*/
+:root{color-scheme:light dark;--desk:light-dark(#efe9df,#1c1a17);--deskInk:light-dark(#2a2621,#efe9df);--muted:light-dark(#6f675d,#b4aa9c);--card:light-dark(#fffdf9,#2a2723);--line:light-dark(#ddd4c6,#3b3631)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;word-break:keep-all;background:var(--desk);color:var(--deskInk);font:16px/1.55 "Noto Sans KR",-apple-system,"Apple SD Gothic Neo",sans-serif;overflow-x:clip}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
+button:focus-visible{outline:3px solid #3b82f6;outline-offset:2px}
+.stage{min-height:100vh;display:grid;grid-template-columns:minmax(0,380px) auto;gap:56px;justify-content:center;align-items:center;padding:40px 24px}
+.note h1{font-size:40px;line-height:1.08;margin:0 0 12px;text-wrap:balance;letter-spacing:-.02em}
+.note h1 b{color:#d0402a}
+.lede{color:var(--muted);margin:0 0 22px}
+.who{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 18px;margin-bottom:18px;display:flex;gap:14px;align-items:center}
+.ava{width:52px;height:52px;border-radius:50%;background:linear-gradient(135deg,#7aa7ff,#2a5bd7);color:#fff;display:grid;place-items:center;font-weight:800;font-size:20px;flex:none}
+.who b{display:block;font-size:17px}.who span{color:var(--muted);font-size:14px}
+.missions{list-style:none;padding:0;margin:0 0 18px;display:grid;gap:8px}
+.missions li{display:flex;gap:10px;align-items:flex-start;padding:10px 12px;border-radius:12px;font-size:15px;color:var(--muted)}
+.missions li.now{background:var(--card);border:1px solid var(--line);color:var(--deskInk);font-weight:500}
+.missions li.done{text-decoration:line-through;opacity:.6}
+.dot{width:20px;height:20px;border-radius:50%;border:2px solid currentColor;flex:none;margin-top:2px;display:grid;place-items:center;font-size:12px}
+.missions li.done .dot{background:#2a5bd7;border-color:#2a5bd7;color:#fff}
+.fine{font-size:13px;color:var(--muted)}
+.restart{margin-top:10px;font-size:14px;text-decoration:underline;color:var(--muted)}
+/* phone */
+.phone{width:min(390px,92vw);aspect-ratio:9/19.5;max-height:820px;background:#0b0b0d;border-radius:54px;padding:12px;box-shadow:0 40px 80px -30px rgba(0,0,0,.55),inset 0 0 0 2px #2b2b30;position:relative}
+.screen{position:relative;width:100%;height:100%;border-radius:43px;overflow:hidden;background:#f2f3f6;color:#191f28;display:flex;flex-direction:column}
+.island{position:absolute;top:10px;left:50%;transform:translateX(-50%);width:110px;height:32px;background:#000;border-radius:20px;z-index:30}
+.status{position:absolute;top:0;left:0;right:0;background:#fff;height:52px;display:flex;justify-content:space-between;align-items:flex-end;padding:0 30px 6px;font-weight:700;font-size:15px;z-index:20}
+.status.light{color:#fff;background:transparent}
+.bat{display:inline-block;width:24px;height:12px;border:1.5px solid currentColor;border-radius:4px;position:relative;margin-left:6px;vertical-align:-1px}.bat::after{content:"";position:absolute;inset:1.5px;right:5px;background:currentColor;border-radius:1.5px}
+.home-bar{position:absolute;bottom:8px;left:50%;transform:translateX(-50%);width:134px;height:5px;border-radius:3px;background:#191f28;opacity:.8;z-index:30}
+.home-bar.light{background:#fff}
+.view{flex:1;overflow-y:auto;overflow-x:hidden;position:relative;padding-top:52px}
+/* wallpaper */
+.wall{position:absolute;inset:0;background:radial-gradient(120% 70% at 20% 10%,#5c86e6 0%,#2a3f8f 45%,#141a3a 100%)}
+.lock{position:relative;height:100%;color:#fff;display:flex;flex-direction:column;align-items:center;padding:40px 16px 60px}
+.lock .date{font-size:17px;opacity:.9}
+.lock .clock{font-size:84px;font-weight:700;line-height:1;letter-spacing:-.03em;margin:4px 0 28px}
+.notif{width:100%;text-align:left;background:rgba(255,255,255,.82);backdrop-filter:blur(14px);color:#191f28;border-radius:20px;padding:12px 14px;display:flex;gap:10px;margin-bottom:8px;animation:drop .5s ease}
+.notif .ic{width:38px;height:38px;border-radius:10px;flex:none;display:grid;place-items:center;color:#fff;font-weight:800;font-size:15px}
+.notif b{font-size:14px;display:flex;justify-content:space-between}.notif b small{font-weight:400;color:#6b7684}
+.notif p{margin:2px 0 0;font-size:14px;line-height:1.4}
+.re{display:inline-block;background:#d0402a;color:#fff;font-weight:800;font-size:11px;padding:1px 6px;border-radius:5px;margin-right:4px;vertical-align:1px}
+.hint{margin-top:auto;font-size:14px;opacity:.85;animation:pulse 1.6s infinite}
+@keyframes drop{from{transform:translateY(-16px);opacity:0}}
+@keyframes pulse{50%{opacity:.4}}
+.apps{position:relative;display:grid;grid-template-columns:repeat(4,1fr);gap:22px 10px;padding:26px 22px}
+.app{display:flex;flex-direction:column;align-items:center;gap:6px;color:#fff;font-size:12px;position:relative}
+.app i{width:60px;height:60px;border-radius:16px;display:grid;place-items:center;box-shadow:0 6px 14px rgba(0,0,0,.25)}
+.app i svg{width:30px;height:30px}
+.badge{position:absolute;top:-6px;right:4px;background:#ff3b30;color:#fff;font-size:12px;font-weight:700;min-width:22px;height:22px;border-radius:11px;display:grid;place-items:center;padding:0 6px}
+.widget{position:relative;margin:4px 22px 0;background:rgba(255,255,255,.16);backdrop-filter:blur(10px);border-radius:22px;padding:14px 16px;color:#fff}
+.widget small{opacity:.8}.widget b{display:block;font-size:17px;margin-top:2px}
+.travel{position:relative;margin:14px 22px;width:calc(100% - 44px);background:#fff;color:#2a5bd7;font-weight:700;border-radius:16px;padding:14px;font-size:15px}
+.dock{position:absolute;bottom:22px;left:14px;right:14px;height:84px;border-radius:30px;background:rgba(255,255,255,.2);backdrop-filter:blur(14px);display:flex;justify-content:space-around;align-items:center}
+/* app screens */
+.bar{position:sticky;top:0;background:#fff;display:flex;align-items:center;gap:8px;padding:8px 12px 10px;border-bottom:1px solid #eef0f3;z-index:5}
+.bar h2{font-size:17px;margin:0;flex:1;text-align:center;padding-right:36px}
+.back{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;font-size:22px;color:#2a5bd7}
+.pad{padding:14px 14px 40px}
+.card{background:#fff;border-radius:18px;padding:16px;margin-bottom:12px}
+.card h3{margin:0 0 8px;font-size:15px;color:#4e5968}
+.row{display:flex;justify-content:space-between;padding:7px 0;font-size:15px;border-bottom:1px solid #f2f4f6}.row:last-child{border:0}
+.row span:last-child{font-variant-numeric:tabular-nums;white-space:nowrap}
+.row.hl{background:#fff4f1;margin:0 -8px;padding:7px 8px;border-radius:8px;color:#c2361f;font-weight:700}
+.big{font-size:30px;font-weight:800;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.sub{color:#6b7684;font-size:13px}
+.btn{width:100%;background:#2a5bd7;color:#fff;font-weight:700;border-radius:14px;padding:14px;margin-top:8px;min-height:48px}
+.btn.ghost{background:#eef3ff;color:#2a5bd7}
+/* messenger */
+.chat{background:#b9c8dc;min-height:100%;padding:12px 10px 90px}
+.day{text-align:center;margin:10px 0;font-size:12px}.day span{background:rgba(0,0,0,.18);color:#fff;padding:3px 10px;border-radius:10px}
+.msg{display:flex;gap:8px;margin:8px 0;align-items:flex-start}
+.msg .who-ic{width:36px;height:36px;border-radius:13px;background:#2a5bd7;color:#fff;display:grid;place-items:center;font-weight:800;flex:none;font-size:14px}
+.msg .name{font-size:12px;color:#3d4a5c;margin-bottom:3px}
+.bub{background:#fff;border-radius:4px 16px 16px 16px;padding:12px;font-size:14px;max-width:260px;line-height:1.5}
+.bub h4{margin:0 0 6px;font-size:15px}
+.bub .btn{padding:10px;min-height:42px;font-size:14px}
+.me{justify-content:flex-end}.me .bub{background:#2a5bd7;color:#fff;border-radius:16px 4px 16px 16px}
+.time{white-space:nowrap;font-size:11px;color:#3d4a5c;align-self:flex-end}
+.chips{display:flex;flex-wrap:wrap;gap:6px;position:sticky;bottom:0;padding:10px;background:#eef1f6}
+.chip{background:#fff;border:1px solid #d5dbe3;border-radius:18px;padding:8px 12px;font-size:13px;min-height:38px;text-align:left}
+.list .item{display:flex;gap:12px;align-items:center;padding:14px;background:#fff;border-bottom:1px solid #f2f4f6;width:100%;text-align:left}
+.list .item b{display:block;font-size:15px}.list .item p{margin:0;font-size:13px;color:#6b7684;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.unread{margin-left:auto;background:#ff3b30;color:#fff;font-size:12px;border-radius:10px;padding:1px 7px;flex:none}
+/* letter */
+.letter{background:#fff;border-radius:18px;padding:18px 16px;margin-bottom:12px;border-top:6px solid #d0402a}
+.letter .from{font-size:12px;color:#6b7684;display:flex;justify-content:space-between}
+.letter h2{font-size:20px;margin:8px 0 4px}
+.sec{border-top:1px solid #f0f1f4;padding-top:12px;margin-top:12px}
+.sec small{color:#d0402a;font-weight:700;font-size:12px}
+.sec p{margin:4px 0;font-size:14px}
+.split{display:flex;height:12px;border-radius:6px;overflow:hidden;margin:8px 0 4px}
+.split i:first-child{background:#2a5bd7}.split i:last-child{background:#c9d4e6}
+.legend{display:flex;justify-content:space-between;font-size:12px;color:#6b7684}
+.tl{margin:8px 0 0;padding:0;list-style:none}
+.tl li{display:grid;grid-template-columns:44px 1fr auto;gap:8px;font-size:13px;padding:6px 0;border-bottom:1px dashed #e5e8eb}
+.tl li span:last-child{font-variant-numeric:tabular-nums;white-space:nowrap}
+.paper{background:#faf6ee;border-radius:12px;padding:14px;font-family:"Gowun Batang",serif;font-size:15px;line-height:1.75;color:#3a3127;margin-top:8px}
+.ps{background:#fff4f1;border-radius:12px;padding:12px;font-size:14px;margin-top:12px}
+.toast{position:absolute;left:16px;right:16px;bottom:30px;background:#191f28;color:#fff;border-radius:14px;padding:12px 14px;font-size:14px;z-index:40;animation:drop .3s}
+.banner{position:absolute;top:50px;left:8px;right:8px;z-index:25;text-align:left}
+.banner .notif{background:rgba(255,255,255,.96);box-shadow:0 10px 30px rgba(0,0,0,.25)}
+.event{background:#fff;border-radius:18px;padding:18px;text-align:center}
+.spin{width:44px;height:44px;border:4px solid #e5e8eb;border-top-color:#2a5bd7;border-radius:50%;margin:16px auto;animation:sp 1s linear infinite}
+@keyframes sp{to{transform:rotate(360deg)}}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center;font-size:13px;margin-bottom:12px}
+.cal span{padding:6px 0;border-radius:8px}.cal .on{background:#2a5bd7;color:#fff;font-weight:700}.cal .mk{box-shadow:inset 0 -3px 0 #d0402a}
+.mob-m{display:none}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+@media(max-width:860px){.stage{grid-template-columns:1fr;justify-items:center;gap:24px;padding:24px 12px}.note{max-width:420px}}
+@media(max-width:600px){
+ .stage{padding:0;display:block}.note{display:none}
+ .phone{width:100vw;height:100svh;max-height:none;aspect-ratio:auto;border-radius:0;padding:0;box-shadow:none;background:#000}
+ .screen{border-radius:0}.island{display:none}
+ .mob-m{display:block;position:fixed;left:10px;right:10px;bottom:22px;z-index:50;background:rgba(25,31,40,.92);color:#fff;border-radius:14px;padding:9px 12px;font-size:13px;text-align:left}
+ .mob-m b{color:#ffb4a6}
+ .lock{padding-bottom:110px}.dock{bottom:76px}.view{padding-bottom:64px}.chips{bottom:0}.home-bar{display:none}
+}
+</style>
+</head>
+<body>
+<div class="stage">
+ <section class="note" aria-label="체험 안내">
+  <h1>한도윤 씨의 휴대폰에 <b>답장</b>이 도착했어요</h1>
+  <p class="lede">국민건강보험공단이 매달 보험료에 답장한다면 어떤 모습일까요. 가상 인물의 휴대폰을 직접 열어보며 A안을 체험해 보세요.</p>
+  <div class="who"><div class="ava">도윤</div><div><b>한도윤 · 29세 회사원</b><span>마케팅 4년차 · 연봉 5,000만 원 · 직장가입자</span></div></div>
+  <ol class="missions" id="missions"></ol>
+  <p class="fine">공모전 A안 체험용 가상 화면이에요. 인물, 진료 내역, 혜택 금액은 모두 가상이며 실제 국민건강보험공단 서비스가 아닙니다. 보험료는 2026년 요율(7.19%)로 계산했어요.</p>
+  <button class="restart" id="restart">처음부터 다시 하기</button>
+ </section>
+ <div class="phone" role="application" aria-label="한도윤의 휴대폰">
+  <div class="screen" id="screen">
+   <div class="island"></div>
+   <div class="status" id="status"><span id="clock">9:41</span><span>5G<i class="bat"></i></span></div>
+   <div class="view" id="view"></div>
+   <div class="home-bar" id="homebar"></div>
+  </div>
+ </div>
+</div>
+<div class="mob-m" id="mobm"></div>
+
+<script>
+{
+const won=n=>n.toLocaleString('ko-KR')+'원';
+// 보험료 계산 (가상 인물, 2026~2027 요율 7.19%, 장기요양 0.9448%)
+const monthly=Math.floor(50000000/12);
+const hiTotal=Math.floor(monthly*0.0719/10)*10;
+const hiMine=Math.floor(hiTotal/2/10)*10;
+const ltcMine=Math.floor(hiTotal*0.9448/7.19/2/10)*10;
+const visit={clinic:{t:38400,g:26880},pharm:{t:12000,g:8400}};
+const gongdan=visit.clinic.g+visit.pharm.g, mine=(visit.clinic.t+visit.pharm.t)-gongdan;
+const life=[["1998","태어나자마자 신생아 입원",1860000],["1998~","영유아 건강검진과 예방 진료",412000],["2006","초등학생 때 폐렴 입원",1530000],["1998~","감기, 장염 등 동네 병원 진료",1284000],["2022","직장 건강검진",54000],["2027","손목 진료와 약 (이번 달)",gongdan]];
+const lifeTotal=life.reduce((a,b)=>a+b[2],0);
+
+const M=[
+ ["memo","메모 앱에서 도윤 씨가 누구인지 확인하기"],
+ ["visit","캘린더의 병원 일정을 눌러 진료 받기"],
+ ["alert","공단 알림을 열어 공단이 낸 돈 확인하기"],
+ ["payday","9월 25일 월급날로 시간 넘기기"],
+ ["payslip","급여명세서에서 건강보험료 찾기"],
+ ["letter","공단의 답장 열어보기"],
+ ["reply","답장에 답장 보내기"]
+];
+let S;
+function reset(){S={screen:'lock',day:1,done:new Set(),badgeMsg:0,clinic:false,payday:false,asked:[],banner:null};render();}
+const now=()=>M.find(m=>!S.done.has(m[0]));
+function finish(k){if(!S.done.has(k)){S.done.add(k);}}
+
+const IC={
+ memo:'<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M6 3h9l3 3v15H6z"/><path d="M9 10h6M9 14h6M9 18h4"/></svg>',
+ cal:'<svg viewBox="0 0 24 24" fill="none" stroke="#e5484d" stroke-width="2"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/></svg>',
+ msg:'<svg viewBox="0 0 24 24" fill="#fff"><path d="M12 4c5 0 9 3.1 9 7s-4 7-9 7c-.9 0-1.8-.1-2.6-.3L5 20l1.2-3.5C4.2 15.2 3 13.2 3 11c0-3.9 4-7 9-7z"/></svg>',
+ pay:'<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></svg>',
+ bank:'<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M3 10l9-6 9 6M5 10v8M19 10v8M9 10v8M15 10v8M3 20h18"/></svg>',
+ hi:'<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4"><path d="M12 5v14M5 12h14"/></svg>',
+ cam:'<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><rect x="3" y="7" width="18" height="13" rx="3"/><circle cx="12" cy="13" r="3.5"/><path d="M9 7l1.5-3h3L15 7"/></svg>',
+ set:'<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M5 19l2-2M17 7l2-2"/></svg>'
+};
+const v=document.getElementById('view'), st=document.getElementById('status'), hb=document.getElementById('homebar');
+
+function dateText(){return S.payday?['9월 25일 목요일','18:20']:S.clinic?['9월 18일 목요일','15:12']:['9월 18일 목요일','9:41'];}
+function bar(title){return `<div class="bar"><button class="back" data-go="home" aria-label="홈으로">‹</button><h2>${title}</h2></div>`;}
+
+const screens={
+ lock(){const [d,t]=dateText();return `<div class="wall"></div><div class="lock"><div class="date">${d}</div><div class="clock">${t}</div>
+  <button class="notif" data-go="home"><span class="ic" style="background:#e5484d">${IC.cal.replace('#e5484d','#fff')}</span><span><b>캘린더 <small>오늘</small></b><p>오후 2:30 · 바른정형외과의원 (손목 통증)</p></span></button>
+  <div class="hint">화면을 눌러 휴대폰 열기</div></div>`},
+ home(){const n=S.badgeMsg;return `<div class="wall"></div>
+  <div class="widget"><small>${dateText()[0]}</small><b>${S.payday?'오늘은 월급날':'오후 2:30 정형외과 진료'}</b></div>
+  <div class="apps">
+   ${app('memo','메모','#f5b400')}${app('cal','캘린더','#fff')}${app('msg','메신저','#3b82f6',n)}${app('pay','급여명세서','#16a34a',S.payday&&!S.done.has('payslip')?1:0)}
+   ${app('bank','은행','#0f766e')}${app('hi','건강보험','#2a5bd7')}${app('cam','사진','#a855f7')}${app('set','설정','#64748b')}
+  </div>
+  ${S.done.has('alert')&&!S.payday?'<button class="travel" data-act="payday">⏩ 일주일 뒤, 9월 25일 월급날로 넘어가기</button>':''}
+  <div class="dock">${app('msg','','#3b82f6',0,true)}${app('cal','','#fff',0,true)}${app('memo','','#f5b400',0,true)}${app('hi','','#2a5bd7',0,true)}</div>`},
+ memo(){finish('memo');return bar('메모')+`<div class="pad"><div class="card"><h3>나에 대해 (자기소개용 메모)</h3>
+  <div class="row"><span>이름</span><span>한도윤 (29)</span></div><div class="row"><span>회사</span><span>마케팅 대행사 4년차</span></div>
+  <div class="row"><span>연봉</span><span>5,000만 원</span></div><div class="row"><span>건강보험</span><span>직장가입자</span></div></div>
+  <div class="card"><h3>요즘 고민</h3><p style="margin:0;font-size:15px">월급에서 건강보험료가 매달 15만 원 가까이 빠지는데, 병원은 1년에 몇 번 안 간다. 솔직히 좀 아깝다.<br><br>요즘 손목이 시큰거려서 목요일에 정형외과 예약함.</p></div>
+  <button class="btn" data-go="cal">캘린더에서 병원 일정 보기</button></div>`},
+ cal(){const days=Array.from({length:30},(_,i)=>i+1);return bar('2027년 9월')+`<div class="pad"><div class="card"><div class="cal">${['일','월','화','수','목','금','토'].map(x=>`<span class="sub">${x}</span>`).join('')}<span></span><span></span><span></span>${days.map(d=>`<span class="${(S.payday?d==25:d==18)?'on':''} ${d==18||d==25?'mk':''}">${d}</span>`).join('')}</div>
+  <div class="row"><span>9/18 (목) 14:30</span><span>바른정형외과의원</span></div><div class="row"><span>9/25 (목)</span><span>월급날</span></div></div>
+  ${S.clinic?'<div class="card"><h3>진료 완료</h3><p class="sub" style="margin:0">손목 진료와 물리치료를 받았어요. 처방약도 받았어요.</p></div>':'<div class="card"><h3>오후 2:30 바른정형외과의원</h3><p class="sub" style="margin:0 0 6px">손목 통증 · 진료 후 근처 약국</p><button class="btn" data-act="visit">병원 다녀오기</button></div>'}</div>`},
+ visiting(){return bar('바른정형외과의원')+`<div class="pad"><div class="event"><b>진료 중이에요</b><div class="spin"></div><p class="sub">손목 진료 · 물리치료 · 처방전 발급</p></div></div>`},
+ receipt(){return bar('결제 완료')+`<div class="pad"><div class="card"><h3>오늘 결제한 금액</h3>
+  <div class="row"><span>바른정형외과의원</span><span>${won(visit.clinic.t-visit.clinic.g)}</span></div><div class="row"><span>새봄약국</span><span>${won(visit.pharm.t-visit.pharm.g)}</span></div>
+  <div class="row"><b>합계</b><b>${won(mine)}</b></div></div><p class="sub" style="text-align:center">영수증은 받았지만, 늘 그렇듯 주머니에 넣었어요.</p>
+  <button class="btn" data-go="home">홈으로</button></div>`},
+ inbox(){S.badgeMsg=0;return bar('메신저')+`<div class="list">
+  <button class="item" data-go="chat"><div class="msg"><div class="who-ic">건</div></div><div style="flex:1"><b>국민건강보험공단 <span class="sub">(가상)</span></b><p>${S.payday?'Re: 9월 건강보험료':S.clinic?'오늘 진료에서 공단이 '+won(gongdan)+'을 냈어요':'Re: 건강보장 50주년, 첫 답장'}</p></div>${(S.clinic&&!S.done.has('alert'))||(S.payday&&!S.done.has('letter'))?'<span class="unread">1</span>':''}</button>
+  <button class="item" data-act="toast" data-t="엄마와의 대화는 체험 범위 밖이에요."><div class="ava" style="width:36px;height:36px;font-size:13px;background:#f59e0b">엄마</div><div><b>엄마</b><p>손목은 괜찮니? 병원 꼭 가라</p></div></button>
+  <button class="item" data-act="toast" data-t="팀 채팅방은 체험 범위 밖이에요."><div class="ava" style="width:36px;height:36px;font-size:13px;background:#64748b">팀</div><div><b>마케팅2팀</b><p>금요일 회의 자료 공유드려요</p></div></button></div>`},
+ chat(){if(S.clinic)finish('alert');const c=[];
+  c.push(`<div class="day"><span>2027년 7월 1일</span></div>`+bub(`<h4><span class="re">Re:</span>건강보장 50주년, 첫 답장</h4>50년 동안 보내주신 보험료에 처음으로 답장드려요. 도윤님이 태어난 날부터 지금까지 공단이 낸 돈은 <b>${won(lifeTotal-gongdan)}</b>이에요.`,'오전 9:00'));
+  if(S.clinic)c.push(`<div class="day"><span>2027년 9월 18일</span></div>`+bub(`<h4>오늘 진료, 공단이 함께 냈어요</h4>바른정형외과의원과 새봄약국에서 쓴 진료비 ${won(visit.clinic.t+visit.pharm.t)} 중<br><b style="color:#2a5bd7;font-size:18px">공단이 ${won(gongdan)}</b>을 냈고, 도윤님은 ${won(mine)}을 냈어요.<div class="split" style="margin-top:10px"><i style="width:70%"></i><i style="width:30%"></i></div><div class="legend"><span>공단 70%</span><span>도윤님 30%</span></div><p class="sub" style="margin:8px 0 0">실제로는 병원이 진료비를 청구한 뒤에 알려드려요. 체험에서는 바로 보여드려요.</p>`,'오후 3:12'));
+  if(S.payday)c.push(`<div class="day"><span>2027년 9월 25일</span></div>`+bub(`<h4><span class="re">Re:</span>9월 건강보험료</h4>도윤님, 이번 달에도 보험료를 보내주셔서 고맙습니다. 보내주신 ${won(hiMine)}에 답장드려요.<button class="btn" data-go="letter">답장 열어보기</button>`,'오후 6:20'));
+  S.asked.forEach(q=>{c.push(`<div class="msg me"><span class="time">지금</span><div class="bub">${QA[q][0]}</div></div>`+bub(QA[q][1],'지금'))});
+  if(S.done.has('reply'))c.push(bub('답장해 주셔서 고맙습니다. 다음 달에도, 그다음 달에도 답장할게요.','지금'));
+  return `<div class="bar"><button class="back" data-go="inbox" aria-label="뒤로">‹</button><h2>국민건강보험공단</h2></div><div class="chat" id="chatbox">${c.join('')}</div>
+  ${S.done.has('letter')?`<div class="chips">${Object.keys(QA).filter(k=>!S.asked.includes(k)).map(k=>`<button class="chip" data-q="${k}">${QA[k][0]}</button>`).join('')||'<span class="sub">모든 질문에 답장을 받았어요.</span>'}</div>`:''}`},
+ payslip(){finish('payslip');const gross=monthly;const np=Math.floor(gross*0.0475/10)*10, ei=Math.floor(gross*0.009/10)*10, tax=Math.round(gross*0.072/10)*10;const net=gross-np-hiMine-ltcMine-ei-tax;
+  return bar('9월 급여명세서')+`<div class="pad"><div class="card"><h3>지급</h3><div class="row"><span>기본급 등</span><span>${won(gross)}</span></div></div>
+  <div class="card"><h3>공제</h3><div class="row"><span>국민연금</span><span>${won(np)}</span></div><div class="row hl"><span>건강보험</span><span>${won(hiMine)}</span></div><div class="row"><span>장기요양보험</span><span>${won(ltcMine)}</span></div><div class="row"><span>고용보험</span><span>${won(ei)}</span></div><div class="row"><span>소득세 등</span><span>${won(tax)}</span></div></div>
+  <div class="card"><h3>실수령액</h3><div class="big">${won(net)}</div><p class="sub" style="margin:4px 0 0">세금 등은 체험용 어림값이에요. 건강보험료는 월 보수 × 7.19%의 절반이에요.</p></div>
+  <div class="card" style="background:#fff4f1"><b style="color:#c2361f">명세서의 이 한 줄</b><p style="margin:4px 0 0;font-size:14px">매달 빠져나가지만, 지금까지는 어디에 쓰였는지 아무도 알려주지 않았어요. 메신저에 공단의 답장이 와 있어요.</p></div>
+  <button class="btn" data-go="inbox">메신저 열기</button></div>`},
+ letter(){finish('letter');return `<div class="bar"><button class="back" data-go="chat" aria-label="뒤로">‹</button><h2>답장</h2></div><div class="pad">
+  <div class="letter"><div class="from"><span>보낸 사람 · 국민건강보험공단</span><span>2027.9.25</span></div><h2><span class="re">Re:</span>9월 건강보험료</h2><p class="sub" style="margin:0">받는 사람 · 한도윤 님</p>
+  <div class="sec"><small>이번 달 받은 것</small><p>9월 18일 손목 진료와 약값 ${won(visit.clinic.t+visit.pharm.t)} 중 <b>공단이 ${won(gongdan)}</b>을 냈어요.</p><div class="split"><i style="width:70%"></i><i style="width:30%"></i></div><div class="legend"><span>공단 ${won(gongdan)}</span><span>도윤님 ${won(mine)}</span></div></div>
+  <div class="sec"><small>지금까지 받은 것</small><p>태어난 날부터 지금까지 공단이 도윤님을 위해 낸 돈</p><div class="big" id="count">0원</div><p class="sub">보험료를 낸 건 4년 전부터지만, 혜택은 태어난 날부터 받아왔어요.</p>
+   <details><summary style="font-size:14px;color:#2a5bd7;cursor:pointer;padding:6px 0">어디에 쓰였는지 보기</summary><ul class="tl">${life.map(l=>`<li><span class="sub">${l[0]}</span><span>${l[1]}</span><span>${won(l[2])}</span></li>`).join('')}</ul></details></div>
+  <div class="sec"><small>지켜지고 있는 것</small><p>도윤님 나이대에 흔한 입원, 예를 들어 급성 충수염(맹장) 수술을 받으면 공단이 <b>약 230만 원</b>을 내요. 아무 일 없는 달에도 이 보장은 늘 대기 중이에요.</p></div>
+  <div class="sec"><small>함께 지킨 것</small><p>이번 달 도윤님의 보험료는 전국 어딘가에서 희귀질환으로 치료받는 누군가에게 보태졌어요. 그분이 보낸 편지를 함께 전해요.</p>
+   <div class="paper">아이가 태어나자마자 2주 동안 입원했어요. 병원비 걱정 없이 아이 곁에만 있을 수 있었던 건, 얼굴도 모르는 누군가가 매달 보험료를 내준 덕분이었어요. 정말 고맙습니다.</div></div>
+  <div class="ps"><b>추신.</b> 올해 직장 건강검진을 아직 받지 않으셨어요. 공단이 비용을 내는 검진이에요.<button class="btn ghost" data-act="toast" data-t="체험에서는 예약까지 연결하지 않아요.">검진 예약하기</button></div></div>
+  <p class="sub" style="text-align:center">금액과 편지는 모두 체험용 가상 예시예요.</p>
+  <button class="btn" data-go="chat">이 답장에 답장하기</button></div>`}
+};
+const QA={
+ why:['제 보험료는 왜 이 금액이에요?',`월 보수 약 ${won(monthly)} × 보험료율 7.19%로 계산하면 약 ${won(hiTotal)}이에요. 이 중 절반은 회사가 내고, 나머지 절반인 ${won(hiMine)}을 도윤님이 내요.`],
+ split:['공단은 진료비를 얼마나 내요?','동네 의원 외래 진료는 보통 진료비의 70%를 공단이, 30%를 본인이 내요. 약국도 비슷해요. 그래서 이번 달 손목 진료 때도 공단이 '+won(gongdan)+'을 냈어요.'],
+ most:['저한테는 어디에 제일 많이 쓰였어요?','태어나자마자 신생아 입원을 했을 때예요. 그때 공단이 '+won(1860000)+'을 냈어요. 도윤님은 기억하지 못하시겠지만요.']
+};
+function bub(h,t){return `<div class="msg"><div class="who-ic">건</div><div><div class="name">국민건강보험공단</div><div class="bub">${h}</div></div><span class="time">${t}</span></div>`;}
+function app(k,label,bg,badge,dock){return `<button class="app" data-go="${k=='msg'?'inbox':k=='pay'?'payslip':k=='hi'?'hiapp':k=='bank'?'bank':k=='cam'||k=='set'?'none':k}" aria-label="${label||k}"><i style="background:${bg}">${IC[k]}</i>${badge?`<span class="badge">${badge}</span>`:''}${dock?'':label}</button>`;}
+screens.bank=()=>bar('은행')+`<div class="pad"><div class="card"><h3>입출금 통장</h3>${S.payday?`<div class="row"><span>9/25 급여 입금</span><span style="color:#2a5bd7">+${won(monthly-Math.floor(monthly*0.0475/10)*10-hiMine-ltcMine-Math.floor(monthly*0.009/10)*10-Math.round(monthly*0.072/10)*10)}</span></div>`:''}${S.clinic?`<div class="row"><span>9/18 새봄약국</span><span>-${won(visit.pharm.t-visit.pharm.g)}</span></div><div class="row"><span>9/18 바른정형외과의원</span><span>-${won(visit.clinic.t-visit.clinic.g)}</span></div>`:''}<div class="row"><span>9/15 편의점</span><span>-6,800원</span></div><div class="row"><span>9/12 월세</span><span>-650,000원</span></div></div><p class="sub" style="text-align:center">통장에는 내가 낸 돈만 찍혀요. 공단이 낸 돈은 보이지 않아요.</p></div>`;
+screens.hiapp=()=>bar('건강보험 (가상)')+`<div class="pad"><div class="card"><h3>답장함</h3><div class="row"><span>7/1 건강보장 50주년, 첫 답장</span><span class="sub">읽음</span></div>${S.payday?`<div class="row"><span>9/25 Re: 9월 건강보험료</span><span class="sub">${S.done.has('letter')?'읽음':'새 답장'}</span></div>`:''}</div><div class="card"><h3>지금까지 받은 혜택</h3><div class="big">${won(S.clinic?lifeTotal:lifeTotal-gongdan)}</div><p class="sub" style="margin:0">태어난 날부터 · 가상 예시</p></div><button class="btn" data-go="inbox">답장은 메신저에서도 받아요</button></div>`;
+
+function render(){
+ const sc=S.screen, dark=['lock','home','lockpay'].includes(sc);
+ st.classList.toggle('light',dark);hb.classList.toggle('light',dark);
+ document.getElementById('clock').textContent=dateText()[1];
+ v.innerHTML=(screens[sc]?screens[sc]():'')+(S.banner?`<div class="banner">${S.banner}</div>`:'');
+ v.scrollTop=0;
+ if(sc=='chat'){const cb=document.getElementById('chatbox');requestAnimationFrame(()=>{v.scrollTop=v.scrollHeight});}
+ if(sc=='letter')countUp();
+ const cur=now();
+ document.getElementById('missions').innerHTML=M.map(m=>`<li class="${S.done.has(m[0])?'done':cur&&cur[0]==m[0]?'now':''}"><span class="dot">${S.done.has(m[0])?'✓':''}</span>${m[1]}</li>`).join('')+(cur?'':'<li class="now"><span class="dot">✓</span>체험 완료! 불만이었던 한 줄이, 답장 덕분에 보람이 되었어요.</li>');
+ document.getElementById('mobm').innerHTML=cur?`<b>미션</b> ${cur[1]}`:'<b>체험 완료</b> 답장 하나가 불만을 보람으로 바꿨어요. <u data-act="restart">다시 하기</u>';
+}
+function countUp(){const el=document.getElementById('count');if(!el)return;const end=lifeTotal;if(matchMedia('(prefers-reduced-motion:reduce)').matches){el.textContent=won(end);return;}let t0=null;const step=ts=>{if(!t0)t0=ts;const p=Math.min(1,(ts-t0)/1400);el.textContent=won(Math.round(end*(1-Math.pow(1-p,3))));if(p<1)requestAnimationFrame(step)};requestAnimationFrame(step);}
+let tt;function toast(t){const d=document.createElement('div');d.className='toast';d.textContent=t;document.getElementById('screen').appendChild(d);clearTimeout(tt);tt=setTimeout(()=>d.remove(),2200);}
+function banner(html,go){S.banner=`<button class="notif" data-go="${go}">${html}</button>`;render();setTimeout(()=>{if(S.banner){S.banner=null;render()}},6000);}
+
+document.addEventListener('click',e=>{
+ const b=e.target.closest('[data-go],[data-act],[data-q]');if(!b)return;
+ if(b.dataset.q){S.asked.push(b.dataset.q);if(S.asked.length>=1)finish('reply');render();return;}
+ const a=b.dataset.act;
+ if(a=='restart'){reset();return;}
+ if(a=='toast'){toast(b.dataset.t);return;}
+ if(a=='visit'){S.screen='visiting';render();setTimeout(()=>{S.clinic=true;finish('visit');S.badgeMsg=1;S.screen='receipt';render();setTimeout(()=>banner(`<span class="ic" style="background:#2a5bd7">건</span><span><b>국민건강보험공단 <small>지금</small></b><p>오늘 진료에서 공단이 ${won(gongdan)}을 함께 냈어요.</p></span>`,'chat'),900)},1800);return;}
+ if(a=='payday'){finish('payday');S.payday=true;S.badgeMsg=1;S.screen='lockpay';render();return;}
+ const g=b.dataset.go;if(g=='none'){toast('이 앱은 체험 범위 밖이에요.');return;}
+ S.banner=null;S.screen=g;render();
+});
+screens.lockpay=()=>`<div class="wall"></div><div class="lock"><div class="date">${dateText()[0]}</div><div class="clock">${dateText()[1]}</div>
+ <button class="notif" data-go="payslip"><span class="ic" style="background:#16a34a">${IC.pay}</span><span><b>급여명세서 <small>18:00</small></b><p>9월 급여명세서가 도착했어요.</p></span></button>
+ <button class="notif" data-go="chat"><span class="ic" style="background:#2a5bd7">건</span><span><b>국민건강보험공단 <small>18:20</small></b><p><span class="re">Re:</span>9월 건강보험료 · 보내주신 보험료에 답장드려요.</p></span></button>
+ <div class="hint">알림을 눌러 보세요</div></div>`;
+document.getElementById('restart').onclick=reset;
+reset();
+}
+</script>
+</body>
+</html>
