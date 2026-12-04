@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Re: 건강보험 체험</title>
+<title>RE:PLY — 보험료에 답장합니다 · 체험</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;800&family=Gowun+Batang:wght@400;700&display=swap" rel="stylesheet">
 <style>
@@ -11,18 +11,21 @@
 VOICE: 다른 사람의 휴대폰을 몰래 열어보는 듯한 호기심, 말투는 차분하고 친근하게
 IDEA: 가상 인물 한도윤의 실제 스마트폰. 알림, 메신저, 급여명세서, 캘린더를 오가며 A안을 겪는다
 PICTURE: 화면 가운데 커다란 휴대폰 한 대가 곧 그림이자 도구
-COLOUR and TYPE: 바깥은 깊은 밤색 책상(#1c1a17), 폰 안은 실제 앱처럼 흰 바탕과 공단 파랑, 답장 표시만 우표 빨강. 본문 Noto Sans KR, 편지 글만 Gowun Batang
+COLOUR and TYPE: 바깥은 차가운 회청색 공간, 폰 안은 실제 앱처럼 흰 바탕과 공단 파랑, 답장 표시만 우표 빨강. 본문 Noto Sans KR, 편지 글만 Gowun Batang
 LAYOUT: 넓은 화면은 왼쪽 미션 노트 + 오른쪽 휴대폰, 600px 아래는 휴대폰이 화면 전체
 */
-:root{color-scheme:light dark;--desk:light-dark(#efe9df,#1c1a17);--deskInk:light-dark(#2a2621,#efe9df);--muted:light-dark(#6f675d,#b4aa9c);--card:light-dark(#fffdf9,#2a2723);--line:light-dark(#ddd4c6,#3b3631)}
+:root{color-scheme:light dark;--desk:light-dark(#eef1f6,#0b0e14);--deskInk:light-dark(#0f1218,#eef1f6);--muted:light-dark(#5a6272,#9aa3b2);--card:light-dark(#ffffff,#161b24);--line:light-dark(#dde2ea,#2a3140)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;word-break:keep-all;background:var(--desk);color:var(--deskInk);font:16px/1.55 "Noto Sans KR",-apple-system,"Apple SD Gothic Neo",sans-serif;overflow-x:clip}
+body{margin:0;word-break:keep-all;background:radial-gradient(1100px 760px at 72% 40%,light-dark(#dfe6ff,#1a2150),transparent 70%),var(--desk);background-attachment:fixed;color:var(--deskInk);font:16px/1.55 "Noto Sans KR",-apple-system,"Apple SD Gothic Neo",sans-serif;overflow-x:clip}
 button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
 button:focus-visible{outline:3px solid #3b82f6;outline-offset:2px}
 .stage{min-height:100vh;display:grid;grid-template-columns:minmax(0,380px) auto;gap:56px;justify-content:center;align-items:center;padding:40px 24px}
 .note h1{font-size:40px;line-height:1.08;margin:0 0 12px;text-wrap:balance;letter-spacing:-.02em}
-.note h1 b{color:#d0402a}
+.note h1 b{color:#ff5a4e}
+.brand{display:inline-flex;align-items:center;gap:8px;margin:0 0 14px;padding:6px 12px 6px 8px;border-radius:999px;background:var(--card);border:1px solid var(--line);font-size:13px;font-weight:700;color:var(--muted)}
+.brand i{font-style:normal;background:#0f1218;color:#fff;border-radius:999px;padding:2px 9px;font-weight:800;letter-spacing:.02em}
+.brand i em{font-style:normal;color:#ff5a4e}
 .lede{color:var(--muted);margin:0 0 22px}
 .who{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 18px;margin-bottom:18px;display:flex;gap:14px;align-items:center}
 .ava{width:52px;height:52px;border-radius:50%;background:linear-gradient(135deg,#7aa7ff,#2a5bd7);color:#fff;display:grid;place-items:center;font-weight:800;font-size:20px;flex:none}
@@ -36,17 +39,23 @@ button:focus-visible{outline:3px solid #3b82f6;outline-offset:2px}
 .fine{font-size:13px;color:var(--muted)}
 .restart{margin-top:10px;font-size:14px;text-decoration:underline;color:var(--muted)}
 /* phone */
-.phone{width:min(390px,92vw);aspect-ratio:9/19.5;max-height:820px;background:#0b0b0d;border-radius:54px;padding:12px;box-shadow:0 40px 80px -30px rgba(0,0,0,.55),inset 0 0 0 2px #2b2b30;position:relative}
-.screen{position:relative;width:100%;height:100%;border-radius:43px;overflow:hidden;background:#f2f3f6;color:#191f28;display:flex;flex-direction:column}
-.island{position:absolute;top:10px;left:50%;transform:translateX(-50%);width:110px;height:32px;background:#000;border-radius:20px;z-index:30}
+.phone{width:min(390px,92vw);aspect-ratio:9/19.5;max-height:820px;background:#050506;border-radius:62px;padding:12px;position:relative;box-shadow:0 0 0 2px #9fa2a8,0 0 0 4.5px #3a3c41,0 0 0 5px #6d7076,0 60px 110px -40px rgba(15,23,42,.6),0 30px 50px -30px rgba(15,23,42,.45)}
+.phone::before{content:"";position:absolute;left:-7.5px;top:128px;width:4px;height:30px;border-radius:3px 0 0 3px;background:linear-gradient(90deg,#5d6066,#b4b7bc);box-shadow:0 58px 0 0 #8e9197,0 58px 0 0 #8e9197,0 0 0 0 transparent}
+.phone .vol2{position:absolute;left:-7.5px;top:236px;width:4px;height:58px;border-radius:3px 0 0 3px;background:linear-gradient(90deg,#5d6066,#b4b7bc)}
+.phone::after{content:"";position:absolute;right:-7.5px;top:196px;width:4px;height:92px;border-radius:0 3px 3px 0;background:linear-gradient(90deg,#b4b7bc,#5d6066)}
+.screen::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:40;border-radius:inherit;background:linear-gradient(115deg,rgba(255,255,255,.07),rgba(255,255,255,0) 32%)}
+.screen{position:relative;width:100%;height:100%;border-radius:50px;overflow:hidden;background:#f2f3f6;color:#191f28;display:flex;flex-direction:column}
+.island{position:absolute;top:11px;left:50%;transform:translateX(-50%);width:122px;height:35px;background:#000;border-radius:20px;z-index:30;box-shadow:inset 0 0 0 1px #111}
+.island::after{content:"";position:absolute;right:14px;top:11px;width:12px;height:12px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#2b3550,#05070c 70%)}
 .status{position:absolute;top:0;left:0;right:0;background:#fff;height:52px;display:flex;justify-content:space-between;align-items:flex-end;padding:0 30px 6px;font-weight:700;font-size:15px;z-index:20}
 .status.light{color:#fff;background:transparent}
+.sicons{display:inline-flex;align-items:center;gap:6px}.sicons svg{display:block}
 .bat{display:inline-block;width:24px;height:12px;border:1.5px solid currentColor;border-radius:4px;position:relative;margin-left:6px;vertical-align:-1px}.bat::after{content:"";position:absolute;inset:1.5px;right:5px;background:currentColor;border-radius:1.5px}
 .home-bar{position:absolute;bottom:8px;left:50%;transform:translateX(-50%);width:134px;height:5px;border-radius:3px;background:#191f28;opacity:.8;z-index:30}
 .home-bar.light{background:#fff}
 .view{flex:1;overflow-y:auto;overflow-x:hidden;position:relative;padding-top:52px}
 /* wallpaper */
-.wall{position:absolute;inset:0;background:radial-gradient(120% 70% at 20% 10%,#5c86e6 0%,#2a3f8f 45%,#141a3a 100%)}
+.wall{position:absolute;inset:0;background:radial-gradient(90% 60% at 85% 95%,rgba(255,138,170,.55),transparent 60%),linear-gradient(165deg,#141c52 0%,#3a2f8f 52%,#8a4f9e 80%,#c96b8e 100%)}
 .lock{position:relative;height:100%;color:#fff;display:flex;flex-direction:column;align-items:center;padding:40px 16px 60px}
 .lock .date{font-size:17px;opacity:.9}
 .lock .clock{font-size:84px;font-weight:700;line-height:1;letter-spacing:-.03em;margin:4px 0 28px}
@@ -54,7 +63,7 @@ button:focus-visible{outline:3px solid #3b82f6;outline-offset:2px}
 .notif .ic{width:38px;height:38px;border-radius:10px;flex:none;display:grid;place-items:center;color:#fff;font-weight:800;font-size:15px}
 .notif b{font-size:14px;display:flex;justify-content:space-between}.notif b small{font-weight:400;color:#6b7684}
 .notif p{margin:2px 0 0;font-size:14px;line-height:1.4}
-.re{display:inline-block;background:#d0402a;color:#fff;font-weight:800;font-size:11px;padding:1px 6px;border-radius:5px;margin-right:4px;vertical-align:1px}
+.re{display:inline-block;background:#ff5a4e;color:#fff;font-weight:800;font-size:11px;padding:1px 6px;border-radius:5px;margin-right:4px;vertical-align:1px}
 .hint{margin-top:auto;font-size:14px;opacity:.85;animation:pulse 1.6s infinite}
 @keyframes drop{from{transform:translateY(-16px);opacity:0}}
 @keyframes pulse{50%{opacity:.4}}
@@ -126,7 +135,7 @@ button:focus-visible{outline:3px solid #3b82f6;outline-offset:2px}
 @media(max-width:600px){
  .stage{padding:0;display:block}.note{display:none}
  .phone{width:100vw;height:100svh;max-height:none;aspect-ratio:auto;border-radius:0;padding:0;box-shadow:none;background:#000}
- .screen{border-radius:0}.island{display:none}
+ .screen{border-radius:0}.island{display:none}.phone::before,.phone::after,.phone .vol2{display:none}.screen::after{display:none}
  .mob-m{display:block;position:fixed;left:10px;right:10px;bottom:22px;z-index:50;background:rgba(25,31,40,.92);color:#fff;border-radius:14px;padding:9px 12px;font-size:13px;text-align:left}
  .mob-m b{color:#ffb4a6}
  .lock{padding-bottom:110px}.dock{bottom:76px}.view{padding-bottom:64px}.chips{bottom:0}.home-bar{display:none}
@@ -136,17 +145,19 @@ button:focus-visible{outline:3px solid #3b82f6;outline-offset:2px}
 <body>
 <div class="stage">
  <section class="note" aria-label="체험 안내">
+  <p class="brand"><i><em>RE:</em>PLY</i>보험료에 답장합니다</p>
   <h1>한도윤 씨의 휴대폰에 <b>답장</b>이 도착했어요</h1>
-  <p class="lede">국민건강보험공단이 매달 보험료에 답장한다면 어떤 모습일까요. 가상 인물의 휴대폰을 직접 열어보며 A안을 체험해 보세요.</p>
+  <p class="lede">국민건강보험공단이 매달 보험료에 답장한다면 어떤 모습일까요. 가상 인물의 휴대폰을 직접 열어보며 RE:PLY를 체험해 보세요.</p>
   <div class="who"><div class="ava">도윤</div><div><b>한도윤 · 29세 회사원</b><span>마케팅 4년차 · 연봉 5,000만 원 · 직장가입자</span></div></div>
   <ol class="missions" id="missions"></ol>
-  <p class="fine">공모전 A안 체험용 가상 화면이에요. 인물, 진료 내역, 혜택 금액은 모두 가상이며 실제 국민건강보험공단 서비스가 아닙니다. 보험료는 2026년 요율(7.19%)로 계산했어요.</p>
+  <p class="fine">「건강보험을 RE:BOOM 하라!」 공모전 RE:PLY 프로젝트 체험용 가상 화면이에요. 인물, 진료 내역, 혜택 금액은 모두 가상이며 실제 국민건강보험공단 서비스가 아닙니다. 보험료는 2026년 요율(7.19%)로 계산했어요.</p>
   <button class="restart" id="restart">처음부터 다시 하기</button>
  </section>
  <div class="phone" role="application" aria-label="한도윤의 휴대폰">
+  <i class="vol2" aria-hidden="true"></i>
   <div class="screen" id="screen">
    <div class="island"></div>
-   <div class="status" id="status"><span id="clock">9:41</span><span>5G<i class="bat"></i></span></div>
+   <div class="status" id="status"><span id="clock">9:41</span><span class="sicons"><svg width="18" height="12" viewBox="0 0 18 12" aria-hidden="true"><rect x="0" y="8" width="3" height="4" rx="1" fill="currentColor"/><rect x="5" y="5.5" width="3" height="6.5" rx="1" fill="currentColor"/><rect x="10" y="3" width="3" height="9" rx="1" fill="currentColor"/><rect x="15" y="0" width="3" height="12" rx="1" fill="currentColor"/></svg><svg width="16" height="12" viewBox="0 0 16 12" aria-hidden="true"><path d="M8 11.5l2.3-2.6a3.2 3.2 0 0 0-4.6 0z M8 6.2c1.6 0 3 .6 4.1 1.7l1.5-1.7A8 8 0 0 0 8 3.9a8 8 0 0 0-5.6 2.3l1.5 1.7A5.8 5.8 0 0 1 8 6.2z M8 1.6c2.6 0 5 1 6.8 2.7L16 2.9A10.4 10.4 0 0 0 8 0 10.4 10.4 0 0 0 0 2.9l1.2 1.4A9.6 9.6 0 0 1 8 1.6z" fill="currentColor"/></svg><i class="bat"></i></span></div>
    <div class="view" id="view"></div>
    <div class="home-bar" id="homebar"></div>
   </div>
@@ -193,7 +204,7 @@ const IC={
 };
 const v=document.getElementById('view'), st=document.getElementById('status'), hb=document.getElementById('homebar');
 
-function dateText(){return S.payday?['9월 25일 목요일','18:20']:S.clinic?['9월 18일 목요일','15:12']:['9월 18일 목요일','9:41'];}
+function dateText(){return S.payday?['9월 25일 금요일','18:20']:S.clinic?['9월 18일 금요일','15:12']:['9월 18일 금요일','9:41'];}
 function bar(title){return `<div class="bar"><button class="back" data-go="home" aria-label="홈으로">‹</button><h2>${title}</h2></div>`;}
 
 const screens={
@@ -211,7 +222,7 @@ const screens={
  memo(){finish('memo');return bar('메모')+`<div class="pad"><div class="card"><h3>나에 대해 (자기소개용 메모)</h3>
   <div class="row"><span>이름</span><span>한도윤 (29)</span></div><div class="row"><span>회사</span><span>마케팅 대행사 4년차</span></div>
   <div class="row"><span>연봉</span><span>5,000만 원</span></div><div class="row"><span>건강보험</span><span>직장가입자</span></div></div>
-  <div class="card"><h3>요즘 고민</h3><p style="margin:0;font-size:15px">월급에서 건강보험료가 매달 15만 원 가까이 빠지는데, 병원은 1년에 몇 번 안 간다. 솔직히 좀 아깝다.<br><br>요즘 손목이 시큰거려서 목요일에 정형외과 예약함.</p></div>
+  <div class="card"><h3>요즘 고민</h3><p style="margin:0;font-size:15px">월급에서 건강보험료가 매달 15만 원 가까이 빠지는데, 병원은 1년에 몇 번 안 간다. 솔직히 좀 아깝다.<br><br>요즘 손목이 시큰거려서 금요일에 정형외과 예약함.</p></div>
   <button class="btn" data-go="cal">캘린더에서 병원 일정 보기</button></div>`},
  cal(){const days=Array.from({length:30},(_,i)=>i+1);return bar('2027년 9월')+`<div class="pad"><div class="card"><div class="cal">${['일','월','화','수','목','금','토'].map(x=>`<span class="sub">${x}</span>`).join('')}<span></span><span></span><span></span>${days.map(d=>`<span class="${(S.payday?d==25:d==18)?'on':''} ${d==18||d==25?'mk':''}">${d}</span>`).join('')}</div>
   <div class="row"><span>9/18 (목) 14:30</span><span>바른정형외과의원</span></div><div class="row"><span>9/25 (목)</span><span>월급날</span></div></div>
